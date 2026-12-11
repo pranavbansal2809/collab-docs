@@ -1,0 +1,36 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment variables & secrets (NEVER COMMIT THESE)
+.env
+.env.*
+!.env.example
+
+# Frontend / Node (Vite & Playwright)
+node_modules/
+frontend/dist/
+test-results/
+playwright-report/
+
+# Local databases & Docker volumes
+*.db
+*.sqlite3
+postgres_data/
+redis_data/
+
+# IDEs & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
