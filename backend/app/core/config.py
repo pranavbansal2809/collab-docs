@@ -2,9 +2,9 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from pydantic import computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# Resolve root .env regardless of whether commands run from repo root or backend/
 ROOT_ENV_PATH = Path(__file__).resolve().parents[3] / ".env"
 
 
@@ -22,6 +22,22 @@ class Settings(BaseSettings):
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     ]
+
+    # PostgreSQL settings
+    postgres_host: str = "127.0.0.1"
+    postgres_port: int = 5432
+    postgres_user: str = "collab_user"
+    postgres_password: str = "collab_pass"
+    postgres_db: str = "collab_docs"
+
+    @computed_field
+    @property
+    def database_url(self) -> str:
+        """Async SQLAlchemy DSN using the asyncpg driver."""
+        return (
+            f"postgresql+asyncpg://{self.postgres_user}:{self.postgres_password}"
+            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
+        )
 
     model_config = SettingsConfigDict(
         env_file=ROOT_ENV_PATH,

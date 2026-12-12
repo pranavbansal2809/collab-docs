@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes.health import router as health_router
 from app.core.config import get_settings
+from app.core.database import engine
 from app.core.logging import setup_logging
 
 logger = logging.getLogger(__name__)
@@ -22,9 +23,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         settings.app_name,
         settings.app_env,
     )
-    # Milestones 2, 6, and 10 will initialize & close DB pools, CRDT rooms,
-    # and Redis Pub/Sub connections right here around `yield`.
     yield
+    logger.info("Disposing database connection pool...")
+    await engine.dispose()
     logger.info("Shutting down %s cleanly", settings.app_name)
 
 
