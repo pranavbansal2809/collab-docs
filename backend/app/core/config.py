@@ -30,6 +30,11 @@ class Settings(BaseSettings):
     postgres_password: str = "collab_pass"
     postgres_db: str = "collab_docs"
 
+    # JWT Authentication settings
+    jwt_secret_key: str = "dev-secret-key-replace-in-env"
+    jwt_algorithm: str = "HS256"
+    jwt_access_token_expire_minutes: int = 60
+
     @computed_field
     @property
     def database_url(self) -> str:
